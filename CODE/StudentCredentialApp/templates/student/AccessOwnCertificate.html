@@ -1,0 +1,1886 @@
+{% load static %}
+<html>
+<head>
+    <title>EduVerify - Your Certificates | Blockchain Credential System</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --danger: #ef476f;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-hover: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-hover);
+        }
+
+        #wrapper {
+            max-width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transform: rotate(45deg);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(90deg);
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-item i {
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .nav-item:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .nav-item:hover i {
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .nav-item.active i {
+            color: white;
+        }
+
+        .user-profile {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .user-profile:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+            box-shadow: 0 5px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient);
+            padding: 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" stroke="white" stroke-width="2"/><path d="M20 20 L80 20 L80 80 L20 80 Z" fill="none" stroke="white" stroke-width="2"/></svg>');
+            background-size: 50px 50px;
+            animation: move 20s linear infinite;
+        }
+
+        @keyframes move {
+            from { transform: translateX(0) translateY(0); }
+            to { transform: translateX(100px) translateY(100px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .hero-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-title p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 1.6rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 1.5rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb i {
+            font-size: 0.8rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.15);
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .stat-info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.1rem;
+        }
+
+        .stat-info p {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background: var(--gradient);
+            padding: 1.5rem 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-header i {
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem;
+            border-radius: 15px;
+        }
+
+        .card-body {
+            padding: 1.5rem 2rem;
+        }
+
+        /* Message Box */
+        .message-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideIn 0.5s ease;
+        }
+
+        .message-box i {
+            font-size: 1.8rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem;
+            border-radius: 12px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            background: #f8f9fa;
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid #eef2f7;
+            cursor: pointer;
+        }
+
+        .filter-tab i {
+            color: var(--primary);
+        }
+
+        .filter-tab:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+        .filter-tab:hover i {
+            color: white;
+        }
+
+        .filter-tab.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .filter-tab.active i {
+            color: white;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+            background: #f8f9fa;
+            padding: 0.3rem;
+            border-radius: 50px;
+            border: 1px solid #eef2f7;
+        }
+
+        .search-box input {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            background: transparent;
+            font-size: 0.9rem;
+            width: 220px;
+            outline: none;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-box button {
+            padding: 0.6rem 1.2rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-box button:hover {
+            background: var(--gradient-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        /* Enhanced Table Container */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            position: relative;
+        }
+
+        .table-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 20px 20px 0 0;
+            z-index: 1;
+        }
+
+        /* Enhanced Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: transparent;
+            min-width: 1200px;
+            font-size: 0.95rem;
+        }
+
+        .data-table thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: relative;
+        }
+
+        .data-table th {
+            color: white;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            position: relative;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .data-table th:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .data-table th i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .data-table th::after {
+            content: '↕️';
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .data-table th.sort-asc::after {
+            content: '↑';
+        }
+
+        .data-table th.sort-desc::after {
+            content: '↓';
+        }
+
+        .data-table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #f0f0f0;
+            animation: fadeInRow 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+        .data-table tbody tr:hover {
+            background: linear-gradient(135deg, #f0f4ff, #e8eaff);
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .data-table tbody tr.current-user-row {
+            background: linear-gradient(135deg, #fff9e6, #fff3cd);
+            border-left: 4px solid #f39c12;
+        }
+
+        .data-table tbody tr.current-user-row:hover {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+        }
+
+        @keyframes fadeInRow {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .data-table td {
+            padding: 1.2rem 1rem;
+            color: #2c3e50;
+            font-size: 0.95rem;
+            border: none;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        /* Student ID Badge */
+        .student-id-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Student Info */
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .student-avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* University Badge */
+        .university-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .university-badge i {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        /* Course Badge */
+        .course-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .course-badge i {
+            color: var(--warning);
+        }
+
+        /* Date Badge */
+        .date-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+            color: #7f8c8d;
+        }
+
+        .date-badge i {
+            color: var(--accent);
+        }
+
+        /* Hashcode */
+        .hashcode {
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--danger);
+            border: 1px solid #eef2f7;
+            word-break: break-all;
+            display: inline-block;
+            max-width: 180px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hashcode:hover {
+            background: var(--gradient);
+            color: white;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 90px;
+            justify-content: center;
+        }
+
+        .status-badge.status-active {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+        }
+
+        .status-badge.status-inactive {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .status-badge.status-pending {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            color: white;
+        }
+
+        /* Fixed Image Styles */
+        .certificate-img,
+        .qr-img {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .qr-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            background: white;
+            padding: 8px;
+        }
+
+        .certificate-img:hover,
+        .qr-img:hover {
+            transform: scale(1.1) translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.4);
+            z-index: 10;
+        }
+
+        .certificate-img:active,
+        .qr-img:active {
+            transform: scale(0.95);
+        }
+
+        .image-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .image-container::after {
+            content: '🔍 Click to enlarge';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .image-container:hover::after {
+            opacity: 1;
+            bottom: -25px;
+        }
+
+        .no-image {
+            background: #95a5a6;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+
+        /* No Data State */
+        .no-data {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #7f8c8d;
+        }
+
+        .no-data i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #bdc3c7;
+        }
+
+        .no-data p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .no-data-btn {
+            padding: 0.7rem 1.8rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .no-data-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        /* Fixed Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 95vw;
+            height: 95vh;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1002;
+        }
+
+        .modal-close:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal-image-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1003;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .modal-image-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .modal-image-info i {
+            color: var(--accent);
+        }
+
+        .fullscreen-hint {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1003;
+        }
+
+        .modal-img-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin-bottom: 80px;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.1s ease;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .modal-img:active {
+            cursor: grabbing;
+        }
+
+        .modal-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.2rem;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            z-index: 1004;
+        }
+
+        .modal-loading.show {
+            display: flex;
+        }
+
+        .modal-loading i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .modal-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 1001;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .modal-zoom-in,
+        .modal-zoom-out,
+        .modal-reset,
+        .modal-download-btn,
+        .modal-rotate-left,
+        .modal-rotate-right {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+            min-width: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .modal-zoom-in:hover,
+        .modal-zoom-out:hover,
+        .modal-reset:hover,
+        .modal-download-btn:hover,
+        .modal-rotate-left:hover,
+        .modal-rotate-right:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .modal-reset {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+
+        .modal-download-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .modal-rotate-left,
+        .modal-rotate-right {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            min-width: 70px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .modal-controls {
+                padding: 12px 20px;
+                gap: 8px;
+            }
+
+            .modal-zoom-in,
+            .modal-zoom-out,
+            .modal-reset,
+            .modal-download-btn,
+            .modal-rotate-left,
+            .modal-rotate-right {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+                min-width: 70px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-title h1 {
+                font-size: 1.6rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .data-table {
+                min-width: 1100px;
+            }
+
+            .modal-content {
+                padding: 15px;
+            }
+
+            .modal-controls {
+                flex-wrap: wrap;
+                width: 95%;
+                bottom: 15px;
+            }
+
+            .fullscreen-hint {
+                display: none;
+            }
+
+            .modal-image-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+                top: 10px;
+                left: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 0 1rem;
+            }
+
+            .filter-tabs {
+                justify-content: center;
+            }
+
+            .search-box button {
+                padding: 0.6rem 1rem;
+            }
+
+            .certificate-img:hover,
+            .qr-img:hover {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <span class="logo-text">EduVerify</span>
+            </div>
+
+            <div class="nav-menu">
+                <a href="{% url 'ViewDetails' %}" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    View Your Details
+                </a>
+                <a href="{% url 'AccessOwnCertificate' %}" class="nav-item active">
+                    <i class="fas fa-certificate"></i>
+                    Access Certificates
+                </a>
+                <a href="{% url 'GrantAccess' %}" class="nav-item">
+                    <i class="fas fa-shield-alt"></i>
+                    View Access Request
+                </a>
+                <a href="/" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+                <div class="user-profile">
+                    <span>ST</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-title">
+                    <h1>Your Digital Certificates</h1>
+                    <p>View and manage your blockchain-secured credentials</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">{% if certificates %}1{% else %}0{% endif %}</span>
+                        <span class="hero-stat-label">Active</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">100%</span>
+                        <span class="hero-stat-label">Secure</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="/"><i class="fas fa-home"></i> Dashboard</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Your Certificates</span>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{% if certificates %}1{% else %}0{% endif %}</h3>
+                        <p>Total Certificates</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{% if certificates and certificates.status == 'Certificate is Valid' %}1{% else %}0{% endif %}</h3>
+                        <p>Certificate is Valid</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{% if certificates and certificates.qr_code_path %}1{% else %}0{% endif %}</h3>
+                        <p>QR Codes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Secured</h3>
+                        <p>Blockchain</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Card -->
+            <div class="main-card">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-certificate"></i>
+                        Your Digital Certificates
+                    </h2>
+                    <p>Blockchain-verified credentials that cannot be forged</p>
+                </div>
+
+                <div class="card-body">
+                    {% if certificates %}
+                    <!-- Filter Bar -->
+                    <div class="filter-bar">
+                        <div class="filter-tabs">
+                            <span class="filter-tab active" onclick="filterCertificates('all')">
+                                <i class="fas fa-list"></i> All
+                            </span>
+                            <span class="filter-tab" onclick="filterCertificates('active')">
+                                <i class="fas fa-check-circle"></i> Certificate is Valid
+                            </span>
+                        </div>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search certificates..." onkeyup="searchTable()">
+                            <button onclick="searchTable()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table Container -->
+                    <div class="table-container">
+                        <table class="data-table" id="certificateTable">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-id-card"></i> Student ID</th>
+                                    <th><i class="fas fa-user-graduate"></i> Student Name</th>
+                                    <th><i class="fas fa-book"></i> Course Name</th>
+                                    <th><i class="fas fa-university"></i> University</th>
+                                    <th><i class="fas fa-calendar"></i> Joining Date</th>
+                                    <th><i class="fas fa-hashtag"></i> Hashcode</th>
+                                    <th><i class="fas fa-tag"></i> Status</th>
+                                    <th><i class="fas fa-image"></i> Certificate</th>
+                                    <th><i class="fas fa-qrcode"></i> QR Code</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if certificates.status == 'active' %}
+                                    <tr class="{% if certificates.student_id == request.session.student_id %}current-user-row{% endif %}">
+                                        <td><span class="student-id-badge">{{ certificates.student_id }}</span></td>
+                                        <td>
+                                            <div class="student-info">
+                                                <div class="student-avatar">
+                                                    {{ certificates.student_name|slice:":2"|upper }}
+                                                </div>
+                                                <span class="student-name">{{ certificates.student_name }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="course-badge">
+                                                <i class="fas fa-graduation-cap"></i>
+                                                <span>{{ certificates.course_name }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="university-badge">
+                                                <i class="fas fa-university"></i>
+                                                <span>{{ certificates.nameOf }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="date-badge">
+                                                <i class="far fa-calendar-alt"></i>
+                                                <span>{{ certificates.joining_date }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="hashcode" onclick="copyHash('{{ certificates.certificate_hash }}')" title="Click to copy">
+                                                {{ certificates.certificate_hash|truncatechars:20 }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="status-badge status-active">
+                                                <i class="fas fa-check-circle"></i> Active
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {% if certificates.certificate_path %}
+                                                <div class="image-container">
+                                                    <img src="{% static certificates.certificate_path %}" 
+                                                         class="certificate-img" 
+                                                         alt="Certificate for {{ certificates.student_name }}"
+                                                         onclick="openModal(this.src, 'certificate', '{{ certificates.student_name }}')">
+                                                </div>
+                                            {% else %}
+                                                <span class="no-image"><i class="fas fa-times"></i> No Certificate</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if certificates.qr_code_path %}
+                                                <div class="image-container">
+                                                    <!-- Use the correct qr_code_path -->
+                                                    <img src="{% static certificates.qr_code_path %}" 
+                                                         class="qr-img" 
+                                                         alt="QR Code for {{ certificates.student_name }}"
+                                                         onclick="openModal(this.src, 'qr', '{{ certificates.student_name }}')">
+                                                </div>
+                                            {% else %}
+                                                <span class="no-image"><i class="fas fa-times"></i> No QR Code</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="9" class="no-data">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            <p>This student's record is revoked and cannot be displayed.</p>
+                                            <button class="no-data-btn" onclick="window.location.href='{% url 'ViewDetails' %}'">
+                                                <i class="fas fa-arrow-left"></i> Back to Dashboard
+                                            </button>
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="no-data">
+                        <i class="fas fa-certificate"></i>
+                        <p>No certificates found for this student.</p>
+                        <button class="no-data-btn" onclick="window.location.href='{% url 'ViewDetails' %}'">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </button>
+                    </div>
+                {% endif %}
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Fixed Modal Structure -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-image-info">
+                <span id="modalImageType"><i class="fas fa-certificate"></i> Certificate</span>
+                <span id="modalImageDimensions"><i class="fas fa-arrows-alt"></i> Loading...</span>
+            </div>
+            <div class="fullscreen-hint">
+                <i class="fas fa-mouse-pointer"></i> Wheel: Zoom | Drag: Move | Double-click: Reset
+            </div>
+            <div class="modal-img-wrapper">
+                <div class="modal-loading" id="modalLoading">
+                    <i class="fas fa-spinner"></i> Loading image...
+                </div>
+                <img class="modal-img" id="modalImg" src="" alt="Full size view">
+            </div>
+            <div class="modal-controls">
+                <button class="modal-zoom-in" onclick="zoomIn()" title="Zoom In (Ctrl +)">
+                    <i class="fas fa-search-plus"></i> Zoom In
+                </button>
+                <button class="modal-zoom-out" onclick="zoomOut()" title="Zoom Out (Ctrl -)">
+                    <i class="fas fa-search-minus"></i> Zoom Out
+                </button>
+                <button class="modal-reset" onclick="resetZoom()" title="Reset Zoom (Ctrl 0)">
+                    <i class="fas fa-undo-alt"></i> Reset
+                </button>
+                <button class="modal-rotate-left" onclick="rotateLeft()" title="Rotate Left">
+                    <i class="fas fa-undo"></i> Rotate Left
+                </button>
+                <button class="modal-rotate-right" onclick="rotateRight()" title="Rotate Right">
+                    <i class="fas fa-redo"></i> Rotate Right
+                </button>
+                <button class="modal-download-btn" onclick="downloadImage()" title="Download Image">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fixed JavaScript with working zoom functions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add active class to current page menu item
+            const currentPath = window.location.pathname;
+            const menuLinks = document.querySelectorAll('.nav-item');
+            
+            menuLinks.forEach(link => {
+                if (link.getAttribute('href') === '{% url "AccessOwnCertificate" %}') {
+                    link.classList.add('active');
+                }
+            });
+
+            // Add animation delays to rows
+            const rows = document.querySelectorAll('.data-table tbody tr');
+            rows.forEach((row, index) => {
+                row.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalLoading = document.getElementById('modalLoading');
+        const modalImageType = document.getElementById('modalImageType');
+        const modalImageDimensions = document.getElementById('modalImageDimensions');
+        
+        let currentZoom = 1;
+        let currentRotation = 0;
+        let currentImageSrc = '';
+        let currentFileName = '';
+        let isDragging = false;
+        let startX, startY, translateX = 0, translateY = 0;
+        
+        const zoomStep = 0.1;
+        const maxZoom = 3;
+        const minZoom = 0.5;
+
+        // Open modal with image
+        function openModal(src, type, studentName) {
+            currentImageSrc = src;
+            
+            // Set image type and filename
+            if (type === 'certificate') {
+                modalImageType.innerHTML = '<i class="fas fa-certificate"></i> Certificate';
+                currentFileName = `certificate_${studentName.replace(/\s+/g, '_')}.jpg`;
+            } else {
+                modalImageType.innerHTML = '<i class="fas fa-qrcode"></i> QR Code';
+                currentFileName = `qrcode_${studentName.replace(/\s+/g, '_')}.png`;
+            }
+            
+            // Show loading
+            modalLoading.classList.add('show');
+            modalImg.style.opacity = '0';
+            
+            // Set image source
+            modalImg.src = src;
+            
+            // Handle image load
+            modalImg.onload = function() {
+                modalLoading.classList.remove('show');
+                modalImg.style.opacity = '1';
+                updateImageDimensions();
+                resetTransform();
+            };
+            
+            // Handle image error
+            modalImg.onerror = function() {
+                modalLoading.classList.remove('show');
+                showNotification('Failed to load image', 'error');
+                closeModal();
+            };
+            
+            // Show modal
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            // Add keyboard listeners
+            document.addEventListener('keydown', handleModalKeydown);
+        }
+
+        // Close modal
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+            document.removeEventListener('keydown', handleModalKeydown);
+            resetTransform();
+        }
+
+        // Reset all transforms
+        function resetTransform() {
+            currentZoom = 1;
+            currentRotation = 0;
+            translateX = 0;
+            translateY = 0;
+            updateImageTransform();
+        }
+
+        // Handle keyboard shortcuts
+        function handleModalKeydown(e) {
+            if (!modal.classList.contains('show')) return;
+            
+            if (e.key === 'Escape') {
+                closeModal();
+            } else if (e.key === '+' || e.key === '=' || (e.ctrlKey && e.key === '=')) {
+                e.preventDefault();
+                zoomIn();
+            } else if (e.key === '-' || e.key === '_' || (e.ctrlKey && e.key === '-')) {
+                e.preventDefault();
+                zoomOut();
+            } else if (e.key === '0' || (e.ctrlKey && e.key === '0')) {
+                e.preventDefault();
+                resetZoom();
+            } else if (e.key === 'r' || e.key === 'R') {
+                e.preventDefault();
+                rotateRight();
+            } else if (e.key === 'l' || e.key === 'L') {
+                e.preventDefault();
+                rotateLeft();
+            }
+        }
+
+        // Fixed zoom functions
+        function zoomIn() {
+            if (currentZoom < maxZoom) {
+                currentZoom = Math.min(currentZoom + zoomStep, maxZoom);
+                updateImageTransform();
+            }
+        }
+
+        function zoomOut() {
+            if (currentZoom > minZoom) {
+                currentZoom = Math.max(currentZoom - zoomStep, minZoom);
+                updateImageTransform();
+            }
+        }
+
+        function resetZoom() {
+            currentZoom = 1;
+            updateImageTransform();
+        }
+
+        function rotateLeft() {
+            currentRotation -= 90;
+            updateImageTransform();
+        }
+
+        function rotateRight() {
+            currentRotation += 90;
+            updateImageTransform();
+        }
+
+        function updateImageTransform() {
+            modalImg.style.transform = `scale(${currentZoom}) rotate(${currentRotation}deg)`;
+            updateImageDimensions();
+        }
+
+        // Update image dimensions display
+        function updateImageDimensions() {
+            if (modalImg.complete && modalImg.naturalWidth) {
+                const zoomPercent = Math.round(currentZoom * 100);
+                modalImageDimensions.innerHTML = `<i class="fas fa-arrows-alt"></i> ${modalImg.naturalWidth}×${modalImg.naturalHeight}px (${zoomPercent}%)`;
+            }
+        }
+
+        // Download image
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.href = currentImageSrc;
+            link.download = currentFileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('Image downloaded successfully!', 'success');
+        }
+
+        // Mouse wheel zoom
+        modalImg.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const delta = e.deltaY > 0 ? -zoomStep : zoomStep;
+            const newZoom = currentZoom + delta;
+            
+            if (newZoom >= minZoom && newZoom <= maxZoom) {
+                currentZoom = newZoom;
+                updateImageTransform();
+            }
+        });
+
+        // Drag to pan when zoomed
+        modalImg.addEventListener('mousedown', startDragging);
+        modalImg.addEventListener('mousemove', drag);
+        modalImg.addEventListener('mouseup', stopDragging);
+        modalImg.addEventListener('mouseleave', stopDragging);
+
+        function startDragging(e) {
+            if (currentZoom > 1) {
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                modalImg.style.cursor = 'grabbing';
+                e.preventDefault();
+            }
+        }
+
+        function drag(e) {
+            if (isDragging && currentZoom > 1) {
+                translateX = e.clientX - startX;
+                translateY = e.clientY - startY;
+                
+                // Limit panning based on zoom level
+                const maxTranslate = 100 * (currentZoom - 1);
+                translateX = Math.max(Math.min(translateX, maxTranslate), -maxTranslate);
+                translateY = Math.max(Math.min(translateY, maxTranslate), -maxTranslate);
+                
+                modalImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentZoom}) rotate(${currentRotation}deg)`;
+            }
+        }
+
+        function stopDragging() {
+            isDragging = false;
+            modalImg.style.cursor = 'grab';
+        }
+
+        // Double click to reset
+        modalImg.addEventListener('dblclick', (e) => {
+            e.preventDefault();
+            resetZoom();
+        });
+
+        // Click outside to close
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Prevent modal content click from closing
+        modal.querySelector('.modal-content').addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        // Search function
+        function searchTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const rows = document.querySelectorAll('#certificateTable tbody tr');
+            
+            rows.forEach(row => {
+                if (row.cells.length > 1) {
+                    const text = row.textContent.toUpperCase();
+                    if (text.includes(filter)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Filter function
+        function filterCertificates(status) {
+            const tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.closest('.filter-tab').classList.add('active');
+            
+            const rows = document.querySelectorAll('#certificateTable tbody tr');
+            if (status === 'all') {
+                rows.forEach(row => row.style.display = '');
+            } else if (status === 'active') {
+                rows.forEach(row => {
+                    if (row.querySelector('.status-badge.status-active')) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            } else if (status === 'revoked') {
+                rows.forEach(row => {
+                    if (row.querySelector('.status-badge.status-inactive')) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+        }
+
+        // Copy hashcode function
+        function copyHash(hash) {
+            navigator.clipboard.writeText(hash).then(() => {
+                showNotification('Hashcode copied to clipboard!', 'success');
+            }).catch(() => {
+                showNotification('Failed to copy hashcode', 'error');
+            });
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 24px;
+                border-radius: 50px;
+                color: white;
+                font-weight: 600;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #27ae60, #2ecc71)' : 'linear-gradient(135deg, #e74c3c, #c0392b)'};
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                z-index: 10001;
+                animation: slideInRight 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                ${message}
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add sorting functionality
+        const tableHeaders = document.querySelectorAll('.data-table th');
+        tableHeaders.forEach((header, index) => {
+            header.addEventListener('click', function() {
+                const table = this.closest('table');
+                const tbody = table.querySelector('tbody');
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+                
+                tableHeaders.forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
+                
+                const isAsc = !this.classList.contains('sort-asc');
+                this.classList.toggle('sort-asc', isAsc);
+                this.classList.toggle('sort-desc', !isAsc);
+                
+                rows.sort((a, b) => {
+                    const aText = a.children[index].textContent.trim();
+                    const bText = b.children[index].textContent.trim();
+                    
+                    if (index === 4) { // Joining Date column
+                        return isAsc ? new Date(aText) - new Date(bText) : new Date(bText) - new Date(aText);
+                    }
+                    
+                    return isAsc ? aText.localeCompare(bText) : bText.localeCompare(aText);
+                });
+                
+                rows.forEach((row, i) => {
+                    row.style.animation = 'none';
+                    row.offsetHeight;
+                    row.style.animation = `fadeInRow 0.4s ease forwards ${i * 0.05}s`;
+                    tbody.appendChild(row);
+                });
+            });
+        });
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(100%); opacity: 1; }
+                to { transform: translateX(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

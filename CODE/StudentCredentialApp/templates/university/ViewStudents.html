@@ -1,0 +1,1485 @@
+{% load static %}
+<html>
+<head>
+<title>EduVerify - Student Management | Blockchain Credential System</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    /* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --primary: #4361ee;
+        --secondary: #3f37c9;
+        --accent: #4cc9f0;
+        --success: #06d6a0;
+        --warning: #ffd166;
+        --danger: #ef476f;
+        --dark: #1a1a2e;
+        --light: #f8f9fa;
+        --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        --gradient-hover: linear-gradient(135deg, var(--secondary), var(--primary));
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        background-attachment: fixed;
+        color: #2d3436;
+        line-height: 1.6;
+    }
+
+    /* Modern Scrollbar */
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--gradient);
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--gradient-hover);
+    }
+
+    #wrapper {
+        max-width: 100%;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+        background: white;
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--gradient);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        transform: rotate(45deg);
+        transition: transform 0.3s ease;
+    }
+
+    .logo:hover .logo-icon {
+        transform: rotate(90deg);
+    }
+
+    .logo-text {
+        font-size: 1.3rem;
+        font-weight: 700;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .nav-item {
+        padding: 0.5rem 1rem;
+        border-radius: 30px;
+        text-decoration: none;
+        color: #666;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .nav-item i {
+        font-size: 1rem;
+        color: var(--primary);
+    }
+
+    .nav-item:hover {
+        background: var(--gradient);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .nav-item:hover i {
+        color: white;
+    }
+
+    .nav-item.active {
+        background: var(--gradient);
+        color: white;
+        box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .nav-item.active i {
+        color: white;
+    }
+
+    .user-profile {
+        width: 45px;
+        height: 45px;
+        background: var(--gradient);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 3px solid transparent;
+    }
+
+    .user-profile:hover {
+        transform: scale(1.05);
+        border-color: var(--accent);
+        box-shadow: 0 5px 20px rgba(67, 97, 238, 0.4);
+    }
+
+    /* Hero Section */
+    .hero-section {
+        background: var(--gradient);
+        padding: 2rem 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" stroke="white" stroke-width="2"/><path d="M20 20 L80 20 L80 80 L20 80 Z" fill="none" stroke="white" stroke-width="2"/></svg>');
+        background-size: 50px 50px;
+        animation: move 20s linear infinite;
+    }
+
+    @keyframes move {
+        from { transform: translateX(0) translateY(0); }
+        to { transform: translateX(100px) translateY(100px); }
+    }
+
+    .hero-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .hero-title h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-title p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 2rem;
+    }
+
+    .hero-stat {
+        text-align: center;
+    }
+
+    .hero-stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        display: block;
+    }
+
+    .hero-stat-label {
+        font-size: 0.8rem;
+        opacity: 0.8;
+    }
+
+    /* Main Content */
+    .main-content {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        color: #666;
+    }
+
+    .breadcrumb a {
+        color: var(--primary);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
+    .breadcrumb i {
+        font-size: 0.8rem;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(67, 97, 238, 0.15);
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--gradient);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .stat-info h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.2rem;
+    }
+
+    .stat-info p {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    /* Main Card */
+    .main-card {
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .card-header {
+        padding: 1.5rem 2rem;
+        border-bottom: 2px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        background: #fafbfc;
+    }
+
+    .card-header h2 {
+        font-size: 1.5rem;
+        color: var(--dark);
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .card-header h2 i {
+        color: var(--primary);
+    }
+
+    .card-actions {
+        display: flex;
+        gap: 0.8rem;
+    }
+
+    .card-action-btn {
+        padding: 0.6rem 1.2rem;
+        border: 1px solid #e0e0e0;
+        border-radius: 30px;
+        background: white;
+        color: #666;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .card-action-btn:hover {
+        background: var(--gradient);
+        color: white;
+        border-color: transparent;
+        transform: translateY(-2px);
+    }
+
+    .card-action-btn:hover i {
+        color: white;
+    }
+
+    /* Enhanced Search Bar Styles */
+    .search-container {
+        margin: 2rem 2rem 1.5rem 2rem;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+        border: 1px solid #f0f0f0;
+    }
+
+    .search-wrapper {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        position: relative;
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 1rem 1.5rem 1rem 3rem;
+        border: 2px solid #eef2f7;
+        border-radius: 50px;
+        font-size: 1rem;
+        background: #f8fafc;
+        transition: all 0.3s ease;
+        outline: none;
+    }
+
+    .search-input:focus {
+        border-color: var(--primary);
+        background: white;
+        box-shadow: 0 5px 20px rgba(67, 97, 238, 0.1);
+    }
+
+    .search-input::placeholder {
+        color: #999;
+        font-style: italic;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 1.2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .search-input:focus + .search-icon {
+        color: var(--primary);
+    }
+
+    .search-btn {
+        padding: 1rem 2rem;
+        background: var(--gradient);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+    }
+
+    .search-btn:hover {
+        background: var(--gradient-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .search-stats {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 0.5rem 0;
+    }
+
+    .stats-badge {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        color: var(--dark);
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: 1px solid #e0e0e0;
+    }
+
+    .stats-badge i {
+        color: var(--primary);
+    }
+
+    .clear-search {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        color: var(--danger);
+        border: 1px solid #e0e0e0;
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .clear-search:hover {
+        background: var(--danger);
+        color: white;
+        border-color: transparent;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(239, 71, 111, 0.3);
+    }
+
+    .clear-search:hover i {
+        color: white;
+    }
+
+    /* Table Container */
+    .table-container {
+        margin: 0 2rem 2rem 2rem;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+        border: 1px solid #f0f0f0;
+    }
+
+    /* Enhanced Table Styles */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        font-size: 0.95rem;
+    }
+
+    thead {
+        background: var(--gradient);
+    }
+
+    th {
+        padding: 1.2rem 1.5rem;
+        text-align: left;
+        font-weight: 600;
+        color: white;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+
+    th:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    th i {
+        margin-right: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    th::after {
+        content: '↕️';
+        margin-left: 0.5rem;
+        font-size: 0.8rem;
+        opacity: 0.7;
+    }
+
+    th.sort-asc::after {
+        content: '↑';
+    }
+
+    th.sort-desc::after {
+        content: '↓';
+    }
+
+    td {
+        padding: 1.2rem 1.5rem;
+        text-align: left;
+        border-bottom: 1px solid #f0f0f0;
+        color: #2c3e50;
+        transition: all 0.3s ease;
+    }
+
+    /* University cell */
+    .university-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+    }
+
+    .university-cell i {
+        color: var(--primary);
+        font-size: 1rem;
+    }
+
+    /* Student cell */
+    .student-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .student-avatar {
+        width: 35px;
+        height: 35px;
+        background: var(--gradient);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .student-name {
+        font-weight: 600;
+        color: var(--dark);
+    }
+
+    /* Student ID badge */
+    .student-id {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.4rem 0.8rem;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+        font-family: 'Courier New', monospace;
+    }
+
+    /* Course cell */
+    .course-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .course-cell i {
+        color: var(--warning);
+        font-size: 1rem;
+    }
+
+    /* Date cell */
+    .date-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .date-cell i {
+        color: var(--accent);
+        font-size: 1rem;
+    }
+
+    /* Status badge styles */
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-verified {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        color: white;
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, #f39c12, #e67e22);
+        color: white;
+    }
+
+    .status-revoked {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+    }
+
+    /* Highlight search results */
+    .highlight {
+        background-color: #fff3cd !important;
+        border: 2px solid #ffc107;
+        color: #856404 !important;
+        font-weight: bold;
+        border-radius: 5px;
+        padding: 2px 5px;
+    }
+
+    /* No results message */
+    .no-results {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #7f8c8d;
+        font-size: 1.1rem;
+    }
+
+    .no-results i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        color: #bdc3c7;
+    }
+
+    .no-results p {
+        margin-bottom: 1.5rem;
+    }
+
+    .no-results-btn {
+        padding: 0.8rem 2rem;
+        background: var(--gradient);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .no-results-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+    }
+
+    /* Export buttons */
+    .export-buttons {
+        margin: 2rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .export-btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .export-excel {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        color: white;
+    }
+
+    .export-csv {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+    }
+
+    .export-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .export-excel:hover {
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+    }
+
+    .export-csv:hover {
+        background: linear-gradient(135deg, #2980b9, #3498db);
+    }
+
+    /* Loading animation for rows */
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    tbody tr {
+        animation: slideIn 0.3s ease forwards;
+        opacity: 0;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #fafbfc;
+    }
+
+    tbody tr:hover {
+        background: linear-gradient(135deg, #f0f4ff, #e8eaff);
+    }
+
+    /* Responsive styles */
+    @media (max-width: 1024px) {
+        .hero-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .hero-stats {
+            justify-content: center;
+        }
+
+        .search-wrapper {
+            flex-direction: column;
+        }
+
+        .search-box {
+            width: 100%;
+        }
+
+        .search-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .top-nav {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .nav-menu {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-title h1 {
+            font-size: 1.8rem;
+        }
+
+        .hero-stats {
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .card-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .card-actions {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .search-container {
+            margin: 1rem;
+            padding: 1rem;
+        }
+
+        .table-container {
+            margin: 0 1rem 1rem 1rem;
+            overflow-x: auto;
+        }
+
+        table {
+            min-width: 800px;
+        }
+
+        .export-buttons {
+            margin: 1rem;
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .main-content {
+            padding: 0 1rem;
+        }
+
+        .search-stats {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .stats-badge, .clear-search {
+            text-align: center;
+            justify-content: center;
+        }
+
+        .export-buttons {
+            flex-direction: column;
+        }
+
+        .export-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* Notification styles */
+    .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 1rem 1.5rem;
+        border-radius: 50px;
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        z-index: 10001;
+        animation: slideInRight 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .notification.success {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+    }
+
+    .notification.error {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+    }
+
+    .notification.info {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideOutRight {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+    }
+
+    /* Loading overlay */
+    .loading {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(5px);
+    }
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+    <div id="wrapper">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <span class="logo-text">EduVerify</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="{% url 'enroll_student' %}" class="nav-item">
+                    <i class="fas fa-user-plus"></i>
+                    Enroll Students
+                </a>
+                <a href="{% url 'ViewCertificates' %}" class="nav-item">
+                    <i class="fas fa-certificate"></i>
+                    View Certificates
+                </a>
+                <a href="{% url 'ViewStudents' %}" class="nav-item active">
+                    <i class="fas fa-users"></i>
+                    View Students
+                </a>
+                <a href="/" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+                <div class="user-profile">
+                    <span>AU</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-title">
+                    <h1>Student Management</h1>
+                    <p>View and manage all enrolled students in the blockchain system</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">{{ students|length }}</span>
+                        <span class="hero-stat-label">Total Students</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">
+                            {% with verified=0 %}
+                                {% for student in students %}
+                                    {% if student.status == "verified" %}
+                                        {% with verified=verified|add:"1" %}{% endwith %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ verified }}
+                            {% endwith %}
+                        </span>
+                        <span class="hero-stat-label">Verified</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">
+                            {% with pending=0 %}
+                                {% for student in students %}
+                                    {% if student.status != "verified" and student.status != "revoked" %}
+                                        {% with pending=pending|add:"1" %}{% endwith %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ pending }}
+                            {% endwith %}
+                        </span>
+                        <span class="hero-stat-label">Active</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="/"><i class="fas fa-home"></i> Dashboard</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>View Students</span>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ students|length }}</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>1</h3>
+                        <p>Universities</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Card -->
+            <div class="main-card">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-users"></i>
+                        View Student Details Screen
+                    </h2>
+                    <div class="card-actions">
+                        <button class="card-action-btn" onclick="refreshTable()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="searchInput" class="search-input" 
+                                   placeholder="Search by Student ID, Name, University, Course...">
+                        </div>
+                        <button id="searchBtn" class="search-btn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                    <div class="search-stats" id="searchStats">
+                        <span class="stats-badge" id="totalRecords">
+                            <i class="fas fa-database"></i> Total Records: {{ students|length }}
+                        </span>
+                        <span class="stats-badge" id="matchingRecords">
+                            <i class="fas fa-check-circle"></i> Matching: {{ students|length }}
+                        </span>
+                        <button class="clear-search" onclick="clearSearch()">
+                            <i class="fas fa-times"></i> Clear Search
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="table-container">
+                    <table id="studentTable">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable(0)"><i class="fas fa-university"></i> University Name</th>
+                                <th onclick="sortTable(1)"><i class="fas fa-user-graduate"></i> Student Name</th>
+                                <th onclick="sortTable(2)"><i class="fas fa-id-card"></i> Student ID</th>
+                                <th onclick="sortTable(3)"><i class="fas fa-book"></i> Course Name</th>
+                                <th onclick="sortTable(4)"><i class="fas fa-calendar"></i> Joining Date</th>
+                                <th onclick="sortTable(5)"><i class="fas fa-tag"></i> Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            {% for student in students %}
+                                <tr>
+                                    <td>
+                                        <div class="university-cell">
+                                            <i class="fas fa-university"></i>
+                                            <span>{{ student.nameOf }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="student-cell">
+                                            <div class="student-avatar">
+                                                {{ student.student_name|slice:":2"|upper }}
+                                            </div>
+                                            <span class="student-name">{{ student.student_name }}</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="student-id">{{ student.student_id }}</span></td>
+                                    <td>
+                                        <div class="course-cell">
+                                            <i class="fas fa-book"></i>
+                                            <span>{{ student.course_name }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-cell">
+                                            <i class="far fa-calendar-alt"></i>
+                                            <span>{{ student.joining_date }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if student.status == "verified" %}
+                                            <span class="status-badge status-verified">
+                                                <i class="fas fa-check-circle"></i> Verified
+                                            </span>
+                                        {% elif student.status == "revoked" %}
+                                            <span class="status-badge status-revoked">
+                                                <i class="fas fa-times-circle"></i> Revoked
+                                            </span>
+                                        {% else %}
+                                            <span class="status-badge status-pending">
+                                                <i class="fas fa-clock"></i> Certificate is valid
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6" class="no-results">
+                                        <i class="fas fa-folder-open"></i>
+                                        <p>No students found</p>
+                                        <button class="no-results-btn" onclick="window.location.href='{% url 'enroll_student' %}'">
+                                            <i class="fas fa-plus-circle"></i> Enroll New Student
+                                        </button>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Export buttons -->
+                <div class="export-buttons">
+                    <button class="export-btn export-excel" onclick="exportToExcel()">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </button>
+                    <button class="export-btn export-csv" onclick="exportToCSV()">
+                        <i class="fas fa-file-csv"></i> Export to CSV
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        // Show notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                ${message}
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuLinks = document.querySelectorAll('.nav-item');
+            menuLinks.forEach(link => {
+                if (link.getAttribute('href') === '{% url "ViewStudents" %}') {
+                    link.classList.add('active');
+                }
+            });
+
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const tableBody = document.getElementById('tableBody');
+            const totalRecordsSpan = document.getElementById('totalRecords');
+            const matchingRecordsSpan = document.getElementById('matchingRecords');
+            const totalRecords = {{ students|length }};
+
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const rows = Array.from(tableBody.getElementsByTagName('tr'));
+                
+                // Skip if no data rows (empty state)
+                if (rows.length === 0) return;
+                
+                let matchingCount = 0;
+
+                rows.forEach(row => {
+                    if (row.cells.length === 1) return; // Skip no-results row
+                    
+                    const cells = Array.from(row.cells);
+                    let found = false;
+
+                    // Remove any existing highlight
+                    cells.forEach(cell => {
+                        cell.innerHTML = cell.innerHTML.replace(/<span class="highlight">(.*?)<\/span>/g, '$1');
+                    });
+
+                    // Check each cell for the search term
+                    cells.forEach(cell => {
+                        const text = cell.textContent.toLowerCase();
+                        if (text.includes(searchTerm)) {
+                            found = true;
+                            // Highlight the matching text
+                            const cellText = cell.innerHTML;
+                            const regex = new RegExp(`(${searchTerm})`, 'gi');
+                            cell.innerHTML = cellText.replace(regex, '<span class="highlight">$1</span>');
+                        }
+                    });
+
+                    if (searchTerm === '' || found) {
+                        row.style.display = '';
+                        if (found && searchTerm !== '') matchingCount++;
+                        else if (searchTerm === '') matchingCount++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                // Update stats
+                matchingRecordsSpan.innerHTML = `<i class="fas fa-check-circle"></i> Matching: ${matchingCount}`;
+                
+                // Show no results message if needed
+                if (matchingCount === 0 && searchTerm !== '') {
+                    const originalRows = Array.from(tableBody.getElementsByTagName('tr'));
+                    if (originalRows.length > 0 && originalRows[0].cells.length > 1) {
+                        tableBody.innerHTML = `
+                            <tr>
+                                <td colspan="6" class="no-results">
+                                    <i class="fas fa-search"></i>
+                                    <p>No results found for "${searchTerm}"</p>
+                                    <button class="no-results-btn" onclick="clearSearch()">
+                                        <i class="fas fa-times"></i> Clear Search
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                }
+            }
+
+            // Clear search function
+            window.clearSearch = function() {
+                searchInput.value = '';
+                location.reload();
+            };
+
+            // Refresh table
+            window.refreshTable = function() {
+                document.getElementById('loading').style.display = 'flex';
+                setTimeout(() => {
+                    location.reload();
+                }, 500);
+            };
+
+            // Sorting function
+            window.sortTable = function(columnIndex) {
+                const table = document.getElementById('studentTable');
+                const tbody = table.getElementsByTagName('tbody')[0];
+                const rows = Array.from(tbody.getElementsByTagName('tr'));
+                
+                // Skip if no data rows
+                if (rows.length === 0 || rows[0].cells.length === 1) return;
+                
+                const headers = table.querySelectorAll('th');
+                const currentHeader = headers[columnIndex];
+                const isAscending = currentHeader.classList.contains('sort-asc');
+                
+                // Remove sorting classes from all headers
+                headers.forEach(th => {
+                    th.classList.remove('sort-asc', 'sort-desc');
+                });
+                
+                // Add sorting class to clicked header
+                currentHeader.classList.add(isAscending ? 'sort-desc' : 'sort-asc');
+                
+                rows.sort((a, b) => {
+                    let aValue = a.cells[columnIndex].textContent.trim();
+                    let bValue = b.cells[columnIndex].textContent.trim();
+                    
+                    // Handle date sorting
+                    if (columnIndex === 4) { // Joining Date column
+                        aValue = new Date(aValue);
+                        bValue = new Date(bValue);
+                    }
+                    
+                    if (aValue < bValue) return isAscending ? 1 : -1;
+                    if (aValue > bValue) return isAscending ? -1 : 1;
+                    return 0;
+                });
+                
+                // Reorder rows
+                rows.forEach(row => tbody.appendChild(row));
+                
+                // Show notification
+                showNotification('Table sorted successfully', 'success');
+            };
+
+            // Export functions
+            window.exportToExcel = function() {
+                document.getElementById('loading').style.display = 'flex';
+                
+                setTimeout(() => {
+                    const table = document.getElementById('studentTable');
+                    const rows = Array.from(table.querySelectorAll('tr'));
+                    let csv = [];
+                    
+                    rows.forEach(row => {
+                        const cells = Array.from(row.querySelectorAll('th, td'));
+                        const rowData = cells.map(cell => {
+                            let text = cell.textContent.trim();
+                            // Remove extra spaces and clean up
+                            text = text.replace(/\s+/g, ' ').trim();
+                            return `"${text}"`;
+                        }).join(',');
+                        csv.push(rowData);
+                    });
+                    
+                    const csvContent = csv.join('\n');
+                    const blob = new Blob([csvContent], { type: 'text/csv' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'students_data.xls';
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    
+                    document.getElementById('loading').style.display = 'none';
+                    showNotification('Exported to Excel successfully', 'success');
+                }, 500);
+            };
+
+            window.exportToCSV = function() {
+                document.getElementById('loading').style.display = 'flex';
+                
+                setTimeout(() => {
+                    const table = document.getElementById('studentTable');
+                    const rows = Array.from(table.querySelectorAll('tr'));
+                    let csv = [];
+                    
+                    rows.forEach(row => {
+                        const cells = Array.from(row.querySelectorAll('th, td'));
+                        const rowData = cells.map(cell => {
+                            let text = cell.textContent.trim();
+                            // Remove extra spaces and clean up
+                            text = text.replace(/\s+/g, ' ').trim();
+                            return `"${text}"`;
+                        }).join(',');
+                        csv.push(rowData);
+                    });
+                    
+                    const csvContent = csv.join('\n');
+                    const blob = new Blob([csvContent], { type: 'text/csv' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'students_data.csv';
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    
+                    document.getElementById('loading').style.display = 'none';
+                    showNotification('Exported to CSV successfully', 'success');
+                }, 500);
+            };
+
+            // Event listeners
+            searchInput.addEventListener('input', performSearch);
+            searchBtn.addEventListener('click', performSearch);
+
+            // Clear search when Escape key is pressed
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    clearSearch();
+                }
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            // Add animation delays to rows
+            const rows = document.querySelectorAll('#studentTable tbody tr');
+            rows.forEach((row, index) => {
+                if (row.cells.length > 1) {
+                    row.style.animationDelay = `${index * 0.05}s`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

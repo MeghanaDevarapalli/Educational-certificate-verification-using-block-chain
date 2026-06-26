@@ -1,0 +1,1074 @@
+{% load static %}
+<html>
+<head>
+<title>EduVerify - Student Enrollment | Blockchain Credential System</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script language="javascript" type="text/javascript" src="{% static 'datetimepicker.js' %}"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  /* Reset and Base Styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --primary: #4361ee;
+    --secondary: #3f37c9;
+    --accent: #4cc9f0;
+    --success: #06d6a0;
+    --warning: #ffd166;
+    --danger: #ef476f;
+    --dark: #1a1a2e;
+    --light: #f8f9fa;
+    --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    --gradient-hover: linear-gradient(135deg, var(--secondary), var(--primary));
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    background-attachment: fixed;
+    color: #2d3436;
+    line-height: 1.6;
+  }
+
+  /* Modern Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--gradient);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gradient-hover);
+  }
+
+  #wrapper {
+    max-width: 100%;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Top Navigation Bar */
+  .top-nav {
+    background: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--gradient);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover .logo-icon {
+    transform: rotate(90deg);
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-menu {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .nav-item {
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-item i {
+    font-size: 1rem;
+    color: var(--primary);
+  }
+
+  .nav-item:hover {
+    background: var(--gradient);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+  }
+
+  .nav-item:hover i {
+    color: white;
+  }
+
+  .nav-item.active {
+    background: var(--gradient);
+    color: white;
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+  }
+
+  .nav-item.active i {
+    color: white;
+  }
+
+  .user-profile {
+    width: 45px;
+    height: 45px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+  }
+
+  .user-profile:hover {
+    transform: scale(1.05);
+    border-color: var(--accent);
+    box-shadow: 0 5px 20px rgba(67, 97, 238, 0.4);
+  }
+
+  /* Hero Section */
+  .hero-section {
+    background: var(--gradient);
+    padding: 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" stroke="white" stroke-width="2"/><path d="M20 20 L80 20 L80 80 L20 80 Z" fill="none" stroke="white" stroke-width="2"/></svg>');
+    background-size: 50px 50px;
+    animation: move 20s linear infinite;
+  }
+
+  @keyframes move {
+    from { transform: translateX(0) translateY(0); }
+    to { transform: translateX(100px) translateY(100px); }
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: white;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeInDown 1s ease;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 1s ease 0.2s both;
+  }
+
+  /* Main Content Area */
+  .main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    color: #666;
+  }
+
+  .breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumb i {
+    font-size: 0.8rem;
+  }
+
+  /* Form Container */
+  .form-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .form-card {
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+  }
+
+  .form-card:hover {
+    box-shadow: 0 30px 60px rgba(67, 97, 238, 0.12);
+  }
+
+  .form-header {
+    background: var(--gradient);
+    padding: 2rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-header::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .form-header-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(5px);
+  }
+
+  .form-header-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .form-header-content h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .form-header-content p {
+    opacity: 0.9;
+    font-size: 0.95rem;
+  }
+
+  .form-body {
+    padding: 2rem;
+  }
+
+  /* Form Grid */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .form-group.full-width {
+    grid-column: span 2;
+  }
+
+  .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .form-label i {
+    color: var(--primary);
+    font-size: 0.9rem;
+  }
+
+  .input-wrapper {
+    position: relative;
+  }
+
+  .input-wrapper i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 14px 18px 14px 45px;
+    border: 2px solid #eef2f7;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
+  }
+
+  .form-control:focus + i {
+    color: var(--primary);
+  }
+
+  textarea.form-control {
+    padding: 14px 18px 14px 45px;
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  input[type="file"].form-control {
+    padding: 10px 18px 10px 45px;
+  }
+
+  /* Date picker styles */
+  .date-picker-wrapper {
+    position: relative;
+  }
+
+  .date-picker-wrapper i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    z-index: 2;
+  }
+
+  .date-picker-wrapper input {
+    padding: 14px 18px 14px 45px;
+  }
+
+  .calendar-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--gradient);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 2;
+  }
+
+  .calendar-btn:hover {
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+  }
+
+  /* Submit Button */
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  .submit-btn:hover::before {
+    left: 100%;
+  }
+
+  .submit-btn:hover {
+    background: var(--gradient-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(67, 97, 238, 0.4);
+  }
+
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+
+  .submit-btn i {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+
+  .submit-btn:hover i {
+    transform: translateX(5px);
+  }
+
+  /* Info Panel */
+  .info-panel {
+    background: white;
+    border-radius: 30px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+  }
+
+  .info-panel h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dark);
+  }
+
+  .info-panel h3 i {
+    color: var(--primary);
+  }
+
+  .info-stats {
+    margin-bottom: 2rem;
+  }
+
+  .info-stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eef2f7;
+  }
+
+  .info-stat-item:last-child {
+    border-bottom: none;
+  }
+
+  .info-stat-label {
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .info-stat-value {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.2rem;
+  }
+
+  .info-tips {
+    background: linear-gradient(135deg, #f6f9fc 0%, #e6f0fa 100%);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .info-tips h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+  }
+
+  .info-tips ul {
+    list-style: none;
+  }
+
+  .info-tips li {
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #555;
+    font-size: 0.9rem;
+  }
+
+  .info-tips li i {
+    color: var(--success);
+    font-size: 0.8rem;
+  }
+
+  .recent-enrollments {
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .recent-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 15px;
+    margin-bottom: 0.8rem;
+    transition: all 0.3s ease;
+  }
+
+  .recent-item:hover {
+    transform: translateX(5px);
+    background: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  .recent-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--gradient);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+  }
+
+  .recent-info {
+    flex: 1;
+  }
+
+  .recent-name {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.95rem;
+  }
+
+  .recent-date {
+    font-size: 0.8rem;
+    color: #999;
+  }
+
+  .recent-badge {
+    background: var(--success);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  /* Message Alert */
+  .message {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f0f4ff, #e8eaff);
+    border-left: 5px solid var(--primary);
+    color: var(--dark);
+    font-weight: 500;
+    animation: slideIn 0.5s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .message i {
+    color: var(--primary);
+    font-size: 1.2rem;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Animations */
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .form-wrapper {
+      grid-template-columns: 1fr;
+    }
+
+    .info-panel {
+      position: static;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .top-nav {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .nav-menu {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+      grid-column: span 1;
+    }
+
+    .form-header {
+      flex-direction: column;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .form-header-content h2 {
+      font-size: 1.5rem;
+    }
+
+    .form-body {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .main-content {
+      padding: 1rem;
+    }
+
+    .form-card {
+      border-radius: 20px;
+    }
+
+    .form-header {
+      padding: 1.2rem;
+    }
+
+    .form-header-icon {
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+    }
+
+    .form-header-content h2 {
+      font-size: 1.3rem;
+    }
+
+    .form-body {
+      padding: 1.2rem;
+    }
+
+    .form-control {
+      padding: 12px 15px 12px 40px;
+    }
+
+    .submit-btn {
+      padding: 14px;
+      font-size: 1rem;
+    }
+
+    .info-panel {
+      padding: 1.5rem;
+    }
+  }
+</style>
+<script LANGUAGE="Javascript">
+function validate(){
+	var x=document.forms["f1"]["student_id"].value;
+	var y=document.forms["f1"]["student_name"].value;
+	var a=document.forms["f1"]["university_details"].value;
+	var b=document.forms["f1"]["course_name"].value;
+	var c=document.forms["f1"]["joining_date"].value;
+	if(x == null || x==""){
+		window.alert("Student ID must be enter");
+		document.f1.student_id.focus();
+		return false;
+	}
+	if(y == null || y==""){
+		window.alert("Student name must be entered");
+		document.f1.student_name.focus();
+		return false;
+	}
+	if(a == null || a==""){
+		window.alert("School details must be entered");
+		document.f1.university_details.focus();
+		return false;
+	}
+	
+	if(b == null || b==""){
+		window.alert("Course name must be entered");
+		document.f1.course_name.focus();
+		return false;
+	}
+	if(c == null || c==""){
+		window.alert("Joining Date must be entered");
+		document.f1.joining_date.focus();
+		return false;
+	}
+	return true;
+}
+
+// Set active menu item based on current page
+document.addEventListener('DOMContentLoaded', function() {
+  const currentPage = window.location.pathname;
+  const navItems = document.querySelectorAll('.nav-item');
+  
+  navItems.forEach(item => {
+    if (item.getAttribute('href') === '{% url "enroll_student" %}') {
+      item.classList.add('active');
+    }
+  });
+
+  // Initialize date picker if flatpickr is available
+  if (typeof flatpickr !== 'undefined') {
+    flatpickr("#joining_date", {
+      dateFormat: "Y-m-d",
+      maxDate: "today",
+      altInput: true,
+      altFormat: "F j, Y"
+    });
+  }
+});
+</script>
+</head>
+<body>
+<div id="wrapper">
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <div class="logo">
+      <div class="logo-icon">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <span class="logo-text">EduVerify</span>
+    </div>
+    
+    <div class="nav-menu">
+      <a href="{% url 'enroll_student' %}" class="nav-item active">
+        <i class="fas fa-user-plus"></i>
+        Enroll Students
+      </a>
+      <a href="{% url 'ViewCertificates' %}" class="nav-item">
+        <i class="fas fa-certificate"></i>
+        View Certificate
+      </a>
+      <a href="{% url 'ViewStudents' %}" class="nav-item">
+        <i class="fas fa-users"></i>
+        View Students
+      </a>
+      <a href="/" class="nav-item">
+        <i class="fas fa-sign-out-alt"></i>
+        Logout
+      </a>
+      <div class="user-profile">
+        <span>AU</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Student Enrollment Portal</h1>
+      <p class="hero-subtitle">Add new students to the blockchain credential verification system</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="/"><i class="fas fa-home"></i> Dashboard</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Enroll Student</span>
+    </div>
+
+    <!-- Form Wrapper -->
+    <div class="form-wrapper">
+      <!-- Main Form Card -->
+      <div class="form-card">
+        <div class="form-header">
+          <div class="form-header-icon">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="form-header-content">
+            <h2>New Student Enrollment</h2>
+            <p>Fill in the details to register a new student in the system</p>
+          </div>
+        </div>
+        
+        <div class="form-body">
+          {% if data %}
+          <div class="message">
+            <i class="fas fa-info-circle"></i>
+            {{ data }}
+          </div>
+          {% endif %}
+          
+          <form name="f1" method="post" action="{% url 'enroll_student' %}" enctype="multipart/form-data" onsubmit="return validate()">
+            {% csrf_token %}
+        
+            <div class="form-grid">
+              <!-- Student ID -->
+              <div class="form-group">
+                <label class="form-label" for="student_id">
+                  <i class="fas fa-id-card"></i>
+                  Student ID
+                </label>
+                <div class="input-wrapper">
+                  <i class="fas fa-qrcode"></i>
+                  <input type="text" id="student_id" name="student_id" class="form-control" placeholder="e.g., STU2024001">
+                </div>
+              </div>
+          
+              <!-- Student Name -->
+              <div class="form-group">
+                <label class="form-label" for="student_name">
+                  <i class="fas fa-user"></i>
+                  Student Name
+                </label>
+                <div class="input-wrapper">
+                  <i class="fas fa-user-circle"></i>
+                  <input type="text" id="student_name" name="student_name" class="form-control" placeholder="Enter full name">
+                </div>
+              </div>
+          
+              <!-- School Details -->
+              <div class="form-group full-width">
+                <label class="form-label" for="university_details">
+                  <i class="fas fa-university"></i>
+                  School Details
+                </label>
+                <div class="input-wrapper">
+                  <i class="fas fa-school"></i>
+                  <input type="text" id="university_details" name="university_details"
+                   class="form-control" placeholder="Enter University">
+                </div>
+              </div>
+              
+              <!-- Course Name -->  
+              <div class="form-group full-width">
+                <label class="form-label" for="course_name">
+                  <i class="fas fa-book"></i>
+                  Course Name
+                </label>
+                <div class="input-wrapper">
+                  <i class="fas fa-graduation-cap"></i>
+                  <input type="text" id="course_name" name="course_name" class="form-control" placeholder="Enter course/program name">
+                </div>
+              </div>
+          
+              <!-- Joining Date -->
+              <div class="form-group">
+                <label class="form-label" for="joining_date">
+                  <i class="fas fa-calendar"></i>
+                  Joining Date
+                </label>
+                <div class="date-picker-wrapper">
+                  <i class="fas fa-calendar-alt"></i>
+                  <input type="date" id="joining_date" name="joining_date" class="form-control">
+                  <button type="button" class="calendar-btn" onclick="flatpickr('#joining_date', {})">
+                    <i class="fas fa-calendar-check"></i>
+                  </button>
+                </div>
+              </div>
+          
+              <!-- Certificate Upload -->
+              <div class="form-group">
+                <label class="form-label" for="certificate">
+                  <i class="fas fa-file-pdf"></i>
+                  Upload Certificate
+                </label>
+                <div class="input-wrapper">
+                  <i class="fas fa-upload"></i>
+                  <input type="file" id="certificate" name="certificate" class="form-control" accept=".png">
+                </div>
+              </div>
+          
+              <!-- Certificate Details -->
+              <div class="form-group full-width">
+                <label class="form-label" for="certificate_details">
+                  <i class="fas fa-file-alt"></i>
+                  Certificate Details
+                </label>
+                <div class="input-wrapper">
+                  <i class="fas fa-pencil-alt"></i>
+                  <textarea id="certificate_details" name="certificate_details" class="form-control" placeholder="Enter certificate details, achievements, grades, etc." rows="4"></textarea>
+                </div>
+              </div>
+            </div>
+        
+            <!-- Display Errors -->
+            {% if error %}
+              <div class="message">
+                <i class="fas fa-exclamation-triangle"></i>
+                {{ error }}
+              </div>
+            {% endif %}
+        
+            <button type="submit" class="submit-btn">
+              <span>Enroll Student</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Initialize flatpickr for date input
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof flatpickr !== 'undefined') {
+      flatpickr("#joining_date", {
+        dateFormat: "Y-m-d",
+        maxDate: "today",
+        altInput: true,
+        altFormat: "F j, Y"
+      });
+    }
+  });
+</script>
+</body>
+</html>

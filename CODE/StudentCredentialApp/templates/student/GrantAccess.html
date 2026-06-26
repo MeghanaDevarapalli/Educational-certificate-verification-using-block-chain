@@ -1,0 +1,1402 @@
+{% load static %}
+<html>
+<head>
+    <title>EduVerify - Grant Access | Blockchain Credential System</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --danger: #ef476f;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-hover: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-hover);
+        }
+
+        #wrapper {
+            max-width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transform: rotate(45deg);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(90deg);
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-item i {
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .nav-item:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .nav-item:hover i {
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .nav-item.active i {
+            color: white;
+        }
+
+        .user-profile {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .user-profile:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+            box-shadow: 0 5px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient);
+            padding: 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" stroke="white" stroke-width="2"/><path d="M20 20 L80 20 L80 80 L20 80 Z" fill="none" stroke="white" stroke-width="2"/></svg>');
+            background-size: 50px 50px;
+            animation: move 20s linear infinite;
+        }
+
+        @keyframes move {
+            from { transform: translateX(0) translateY(0); }
+            to { transform: translateX(100px) translateY(100px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .hero-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-title p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 1.6rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 1.5rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb i {
+            font-size: 0.8rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.15);
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .stat-info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.1rem;
+        }
+
+        .stat-info p {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background: var(--gradient);
+            padding: 1.5rem 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-header i {
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem;
+            border-radius: 15px;
+        }
+
+        .card-body {
+            padding: 1.5rem 2rem;
+        }
+
+        /* Message Box */
+        .message-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideIn 0.5s ease;
+        }
+
+        .message-box i {
+            font-size: 1.8rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem;
+            border-radius: 12px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            background: #f8f9fa;
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid #eef2f7;
+            cursor: pointer;
+        }
+
+        .filter-tab i {
+            color: var(--primary);
+        }
+
+        .filter-tab:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+        .filter-tab:hover i {
+            color: white;
+        }
+
+        .filter-tab.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .filter-tab.active i {
+            color: white;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+            background: #f8f9fa;
+            padding: 0.3rem;
+            border-radius: 50px;
+            border: 1px solid #eef2f7;
+        }
+
+        .search-box input {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            background: transparent;
+            font-size: 0.9rem;
+            width: 220px;
+            outline: none;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-box button {
+            padding: 0.6rem 1.2rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-box button:hover {
+            background: var(--gradient-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        /* Table Container */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            position: relative;
+        }
+
+        .table-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 20px 20px 0 0;
+            z-index: 1;
+        }
+
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: transparent;
+            min-width: 800px;
+            font-size: 0.95rem;
+        }
+
+        .data-table thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: relative;
+        }
+
+        .data-table th {
+            color: white;
+            padding: 1.2rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            position: relative;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .data-table th:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .data-table th i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .data-table th::after {
+            content: '↕️';
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .data-table th.sort-asc::after {
+            content: '↑';
+        }
+
+        .data-table th.sort-desc::after {
+            content: '↓';
+        }
+
+        .data-table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #f0f0f0;
+            animation: fadeInRow 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+        .data-table tbody tr:hover {
+            background: linear-gradient(135deg, #f0f4ff, #e8eaff);
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes fadeInRow {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .data-table td {
+            padding: 1.2rem 1.2rem;
+            color: #2c3e50;
+            font-size: 0.95rem;
+            border: none;
+            vertical-align: middle;
+        }
+
+        /* Company Info */
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .company-avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .company-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .company-email {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Email Badge */
+        .email-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .email-badge i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .email-badge span {
+            color: #555;
+        }
+
+        /* Date Badge */
+        .date-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .date-badge i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .date-badge span {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 90px;
+            justify-content: center;
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+
+        .status-approved {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+        }
+
+        .status-rejected {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        /* Action Buttons */
+        .action-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .approve-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+        }
+
+        .approve-btn:hover {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .reject-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .reject-btn:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .action-btn i {
+            font-size: 0.8rem;
+        }
+
+        .request-status {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.3rem 0.8rem;
+            background: #f8f9fa;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* No Data State */
+        .no-data {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #7f8c8d;
+        }
+
+        .no-data i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #bdc3c7;
+        }
+
+        .no-data p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .no-data-btn {
+            padding: 0.7rem 1.8rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .no-data-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-title h1 {
+                font-size: 1.6rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .data-table {
+                min-width: 700px;
+            }
+
+            .action-group {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 0 1rem;
+            }
+
+            .filter-tabs {
+                justify-content: center;
+            }
+
+            .search-box button {
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        /* Loading overlay */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 10001;
+            animation: slideInRight 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .notification.info {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add active class to current page menu item
+            const currentPath = window.location.pathname;
+            const menuLinks = document.querySelectorAll('.nav-item');
+            
+            menuLinks.forEach(link => {
+                if (link.getAttribute('href') === '{% url "GrantAccess" %}') {
+                    link.classList.add('active');
+                }
+            });
+
+            // Add animation delays to rows
+            const rows = document.querySelectorAll('.data-table tbody tr');
+            rows.forEach((row, index) => {
+                row.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Add form submission handlers
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    const action = this.action.includes('approve') ? 'approve' : 'reject';
+                    if (!confirm(`Are you sure you want to ${action} this access request?`)) {
+                        e.preventDefault();
+                        return;
+                    }
+                    
+                    // Show loading
+                    document.getElementById('loading').style.display = 'flex';
+                    
+                    // Disable all buttons in this form
+                    const buttons = this.querySelectorAll('button');
+                    buttons.forEach(btn => btn.disabled = true);
+                    
+                    // Show notification
+                    setTimeout(() => {
+                        showNotification(`Request ${action}d successfully!`, 'success');
+                    }, 500);
+                });
+            });
+        });
+
+        // Sorting function
+        function sortTable(columnIndex) {
+            const table = document.querySelector('.data-table');
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const headers = table.querySelectorAll('th');
+            
+            headers.forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
+            
+            const isAsc = !headers[columnIndex].classList.contains('sort-asc');
+            headers[columnIndex].classList.toggle('sort-asc', isAsc);
+            headers[columnIndex].classList.toggle('sort-desc', !isAsc);
+            
+            rows.sort((a, b) => {
+                const aText = a.children[columnIndex].textContent.trim();
+                const bText = b.children[columnIndex].textContent.trim();
+                
+                // Handle date sorting
+                if (columnIndex === 3) { // Request Date column
+                    return isAsc ? new Date(aText) - new Date(bText) : new Date(bText) - new Date(aText);
+                }
+                
+                return isAsc ? aText.localeCompare(bText) : bText.localeCompare(aText);
+            });
+            
+            rows.forEach((row, i) => {
+                row.style.animation = 'none';
+                row.offsetHeight;
+                row.style.animation = `fadeInRow 0.4s ease forwards ${i * 0.05}s`;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Filter function
+        function filterRequests(status) {
+            const tabs = document.querySelectorAll('.filter-tab');
+            const rows = document.querySelectorAll('.data-table tbody tr');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.closest('.filter-tab').classList.add('active');
+            
+            rows.forEach(row => {
+                const statusCell = row.querySelector('.status-badge');
+                if (status === 'all') {
+                    row.style.display = '';
+                } else if (status === 'pending' && statusCell.classList.contains('status-pending')) {
+                    row.style.display = '';
+                } else if (status === 'approved' && statusCell.classList.contains('status-approved')) {
+                    row.style.display = '';
+                } else if (status === 'rejected' && statusCell.classList.contains('status-rejected')) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Search function
+        function searchTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const rows = document.querySelectorAll('.data-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toUpperCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
+        }
+
+        // Clear search
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            const rows = document.querySelectorAll('.data-table tbody tr');
+            rows.forEach(row => row.style.display = '');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                ${message}
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+            
+            // Hide loading if visible
+            document.getElementById('loading').style.display = 'none';
+        }
+    </script>
+</head>
+<body>
+    <div id="wrapper">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <span class="logo-text">EduVerify</span>
+            </div>
+
+            <div class="nav-menu">
+                <a href="{% url 'ViewDetails' %}" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    View Your Details
+                </a>
+                <a href="{% url 'AccessOwnCertificate' %}" class="nav-item">
+                    <i class="fas fa-certificate"></i>
+                    Access Certificates
+                </a>
+                <a href="{% url 'GrantAccess' %}" class="nav-item active">
+                    <i class="fas fa-shield-alt"></i>
+                    View Access Request
+                </a>
+                <a href="/" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+                <div class="user-profile">
+                    <span>ST</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-title">
+                    <h1>Access Request Management</h1>
+                    <p>Review and manage company access requests to your credentials</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">{{ access_requests|length }}</span>
+                        <span class="hero-stat-label">Total</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">
+                            {% with pending=0 %}
+                                {% for request in access_requests %}
+                                    {% if request.status == 'pending' %}
+                                        {% with pending=pending|add:"1" %}{% endwith %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ pending }}
+                            {% endwith %}
+                        </span>
+                        <span class="hero-stat-label">Pending</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="/"><i class="fas fa-home"></i> Dashboard</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Access Requests</span>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ access_requests|length }}</h3>
+                        <p>Total Requests</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>
+                            {% with pending=0 %}
+                                {% for request in access_requests %}
+                                    {% if request.status == 'pending' %}
+                                        {% with pending=pending|add:"1" %}{% endwith %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ pending }}
+                            {% endwith %}
+                        </h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>
+                            {% with approved=0 %}
+                                {% for request in access_requests %}
+                                    {% if request.status == 'approved' %}
+                                        {% with approved=approved|add:"1" %}{% endwith %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ approved }}
+                            {% endwith %}
+                        </h3>
+                        <p>Approved</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>
+                            {% with rejected=0 %}
+                                {% for request in access_requests %}
+                                    {% if request.status == 'rejected' %}
+                                        {% with rejected=rejected|add:"1" %}{% endwith %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ rejected }}
+                            {% endwith %}
+                        </h3>
+                        <p>Rejected</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Card -->
+            <div class="main-card">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-lock-open"></i>
+                        Grant Access Request Screen
+                    </h2>
+                    <p>Review and respond to company access requests</p>
+                </div>
+
+                <div class="card-body">
+                    {% if access_requests %}
+                    <!-- Filter Bar -->
+                    <div class="filter-bar">
+                        <div class="filter-tabs">
+                            <span class="filter-tab active" onclick="filterRequests('all')">
+                                <i class="fas fa-list"></i> All
+                            </span>
+                            <span class="filter-tab" onclick="filterRequests('pending')">
+                                <i class="fas fa-clock"></i> Pending
+                            </span>
+                            <span class="filter-tab" onclick="filterRequests('approved')">
+                                <i class="fas fa-check-circle"></i> Approved
+                            </span>
+                            <span class="filter-tab" onclick="filterRequests('rejected')">
+                                <i class="fas fa-times-circle"></i> Rejected
+                            </span>
+                        </div>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search companies..." onkeyup="searchTable()">
+                            <button onclick="searchTable()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table Container -->
+                    <div class="table-container">
+                        <table class="data-table" id="requestTable">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortTable(0)"><i class="fas fa-building"></i> Company Name</th>
+                                    <th onclick="sortTable(1)"><i class="fas fa-envelope"></i> Company Email</th>
+                                    <th onclick="sortTable(2)"><i class="fas fa-tag"></i> Status</th>
+                                    <th onclick="sortTable(3)"><i class="fas fa-calendar"></i> Request Date</th>
+                                    <th><i class="fas fa-cog"></i> Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for request in access_requests %}
+                                <tr>
+                                    <td>
+                                        <div class="company-info">
+                                            <div class="company-avatar">
+                                                {{ request.company.username|slice:":2"|upper }}
+                                            </div>
+                                            <div>
+                                                <div class="company-name">{{ request.company.username }}</div>
+                                                <div class="company-email">{{ request.company.email }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="email-badge">
+                                            <i class="fas fa-envelope"></i>
+                                            <span>{{ request.company.email }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if request.status == 'pending' %}
+                                            <span class="status-badge status-pending">
+                                                <i class="fas fa-clock"></i> Pending
+                                            </span>
+                                        {% elif request.status == 'approved' %}
+                                            <span class="status-badge status-approved">
+                                                <i class="fas fa-check-circle"></i> Approved
+                                            </span>
+                                        {% elif request.status == 'rejected' %}
+                                            <span class="status-badge status-rejected">
+                                                <i class="fas fa-times-circle"></i> Rejected
+                                            </span>
+                                        {% else %}
+                                            <span class="status-badge">{{ request.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="date-badge">
+                                            <i class="far fa-calendar-alt"></i>
+                                            <span>{{ request.request_date }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if request.status == 'pending' %}
+                                            <div class="action-group">
+                                                <form method="post" action="{% url 'approve_access' request.id %}" style="display: inline;">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="action-btn approve-btn">
+                                                        <i class="fas fa-check"></i> Approve
+                                                    </button>
+                                                </form>
+                                                <form method="post" action="{% url 'reject_access' request.id %}" style="display: inline;">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="action-btn reject-btn">
+                                                        <i class="fas fa-times"></i> Reject
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        {% else %}
+                                            <span class="request-status">
+                                                <i class="fas fa-info-circle"></i> Request {{ request.status }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="no-data">
+                        <i class="fas fa-inbox"></i>
+                        <p>No access requests available.</p>
+                        <button class="no-data-btn" onclick="window.location.href='{% url 'ViewDetails' %}'">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Add this style for better form integration -->
+    <style>
+        form {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .action-group form {
+            display: inline-block;
+        }
+    </style>
+</body>
+</html>
